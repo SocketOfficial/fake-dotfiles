@@ -18,10 +18,9 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
-	curl
+    curl
 
-
-    ];
+  ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
@@ -63,29 +62,27 @@
 
   # Configure Kitty
   programs.kitty = {
-  enable = true;
-  themeFile = "Catppuccin-Mocha";
-  shellIntegration.enableFishIntegration = true;
-  settings = {
-	shell = "fish";
-  	};
+    enable = true;
+    themeFile = "Catppuccin-Mocha";
+    shellIntegration.enableFishIntegration = true;
+    settings = {
+      shell = "fish";
+    };
   };
 
   # Configure Fish
   programs.fish = {
-  enable = true;
-  interactiveShellInit = ''
-	set fish_greeting
+    enable = true;
+    interactiveShellInit = ''
+      	set fish_greeting
 
-  '';
+    '';
 
-  shellAliases = {
-  	nixconfig = "sudo nvim /etc/nixos/configuration.nix";
-	nixrebuild = "sudo nixos-rebuild switch";
+    shellAliases = {
+      nixconfig = "sudo nvim /etc/nixos/configuration.nix";
+      nixrebuild = "sudo nixos-rebuild switch";
 
+    };
   };
-  };
-
-
 
 }

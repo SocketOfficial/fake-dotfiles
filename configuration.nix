@@ -5,10 +5,10 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -81,41 +81,41 @@
   users.users."socket" = {
     isNormalUser = true;
     description = "Socket";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
+      #  thunderbird
     ];
   };
 
   # Install firefox.
   programs.firefox.enable = true;
 
-
   # Install Fish Shell - Systemwide
   programs.fish.enable = true;
 
   programs.git.enable = true;
-
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
-   environment.systemPackages = with pkgs; [
-   neovim
-   fastfetch
-   python3
-   kitty
-   vesktop
-   gh
-   ];
+  environment.systemPackages = with pkgs; [
+    neovim
+    fastfetch
+    python3
+    kitty
+    vesktop
+    gh
+  ];
 
-
-   fonts.packages = with pkgs; [
-   nerd-fonts.iosevka
-   ];
+  fonts.packages = with pkgs; [
+    nerd-fonts.iosevka
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

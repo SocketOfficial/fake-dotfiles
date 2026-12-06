@@ -1,6 +1,11 @@
 { config, pkgs, ... }:
 
 {
+
+  imports = [
+    ./kitty.nix
+    ./shell.nix
+  ];
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "socket";
@@ -59,30 +64,5 @@
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
-
-  # Configure Kitty
-  programs.kitty = {
-    enable = true;
-    themeFile = "Catppuccin-Mocha";
-    shellIntegration.enableFishIntegration = true;
-    settings = {
-      shell = "fish";
-    };
-  };
-
-  # Configure Fish
-  programs.fish = {
-    enable = true;
-    interactiveShellInit = ''
-      	set fish_greeting
-
-    '';
-
-    shellAliases = {
-      nixconfig = "sudo nvim /etc/nixos/configuration.nix";
-      nixrebuild = "sudo nixos-rebuild switch";
-
-    };
-  };
 
 }

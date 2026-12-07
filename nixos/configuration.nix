@@ -100,11 +100,6 @@
   programs.git.enable = true;
 
 
-  programs.hyprland = {
-  enable = true;
-  xwayland.enable = true;
-};
-
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -117,6 +112,8 @@
     kitty
     vesktop
     gh
+    cava
+    fetch
   ];
 
   fonts.packages = with pkgs; [

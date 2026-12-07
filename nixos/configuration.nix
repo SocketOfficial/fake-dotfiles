@@ -99,6 +99,12 @@
 
   programs.git.enable = true;
 
+
+  programs.hyprland {
+  enable = true;
+  xwayland.enable = true;
+};
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -116,6 +122,12 @@
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
   ];
+
+  # Adding bluetooth
+  hardware.bluetooth = {
+  	enable = true;
+	powerOnBoot = true;
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

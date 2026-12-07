@@ -100,7 +100,7 @@
   programs.git.enable = true;
 
 
-  programs.hyprland {
+  programs.hyprland = {
   enable = true;
   xwayland.enable = true;
 };
